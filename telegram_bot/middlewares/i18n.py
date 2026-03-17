@@ -13,7 +13,7 @@ class DatabaseI18nMiddleware(I18nMiddleware):
 		session =  data.get("session")
 		user = data.get("db_user")
 
-		if user:
+		if user and user is not None:
 			return user.language
 		
 		return self.i18n.default_locale

@@ -7,21 +7,23 @@ from aiogram.types import Update
 from core.config import settings
 from bot.bot import dp, bot
 from db.session import check_connection
+from scrapper.manager_instance import playwright_manager
 
 WEBHOOK_PATH = f"/bot/{settings.TG_BOT_TOKEN}"
 WEBHOOK_URL = f"{settings.TG_BOT_SERVER}{WEBHOOK_PATH}"
 
 
-
 @asynccontextmanager
 async def lifespan(app: FastAPI):
 	await bot.set_webhook(WEBHOOK_URL)
+	await playwright_manager.start()
 	print("Bot started")
 
 	# await init_db()
 	await check_connection()
 	print("DataBase ready!")
 	yield
+	await playwright_manager.stop()
 	print("Bot stopped")
 
 

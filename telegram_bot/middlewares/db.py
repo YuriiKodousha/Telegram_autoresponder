@@ -16,9 +16,6 @@ class DBMiddleware(BaseMiddleware):
 				result = await session.execute(stmt)
 				user = result.scalar_one_or_none()
 
-				if not user:
-					data["message_to_user"] = "You are not authorized"
-
 				data["db_user"] = user
 
 				return await handler(event, data)
